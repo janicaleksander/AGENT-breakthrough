@@ -10,6 +10,7 @@
 #include "heuristics/BalancedHeuristic.h"
 #include "heuristics/DefensiveHeuristic.h"
 #include "heuristics/OffensiveHeuristic.h"
+#include "strategies/NormalStrategy.h"
 
 
 Game::Game() {
@@ -20,14 +21,10 @@ Game::Game() {
 Move Game::rootAlphaBetaPruning(Board &board) {
     auto legalMoves = board.getLegalMoves();
     if (legalMoves.empty()) throw std::runtime_error("empty legal moves");
-    switch (this->currentHeuristic) {
-        case HEURISTIC_TYPE::BALANCED:
-            BALANCED_SORT_FUNC(legalMoves, board.isWhiteTurnFunc());
-            break;
-        default:
-            break;
-    }
+
+    BALANCED_SORT_FUNC(legalMoves, board.isWhiteTurnFunc());
     Move bestMove = legalMoves[0];
+
     auto isWhiteRoot = board.isWhiteTurnFunc();
     auto SCORE_ALPHA = -INT_MAX;
     auto SCORE_BETA = INT_MAX;
@@ -57,27 +54,17 @@ int Game::alphaBetaPruning(Board &board, int alpha, int beta, int depth, int max
     if (board.isWhiteWin()) return board.calculateMaxPoints() - depth;
     if (board.isBlackWin()) return -board.calculateMaxPoints() + depth;
     if (depth >= maxDepth || board.isGameEnd()) {
-        switch (this->currentHeuristic) {
-            case HEURISTIC_TYPE::BALANCED:
-                return BalancedHeuristic().evaluate(board);
-            case HEURISTIC_TYPE::DEFENSIVE:
-                return DefensiveHeuristic().evaluate(board);
-            case HEURISTIC_TYPE::OFFENSIVE:
-                return OffensiveHeuristic().evaluate(board);
+        switch (this->currentStrategy) {
+            case STRATEGY_TYPE::NORMAL:
+                return NormalStrategy().evaluate(board);
+            default:
+                throw std::runtime_error("Unknown strategy type");
         }
     }
 
-    auto legalMoves = board.getLegalMoves();
-
-    switch (this->currentHeuristic) {
-        case HEURISTIC_TYPE::BALANCED:
-            BALANCED_SORT_FUNC(legalMoves, board.isWhiteTurnFunc());
-            break;
-        default:
-            break;
-    }
-
     // this is important, cause without proper ordering alpha beta pruning won't be efficient much
+    auto legalMoves = board.getLegalMoves();
+    BALANCED_SORT_FUNC(legalMoves, board.isWhiteTurnFunc());
 
 
     if (board.isWhiteTurnFunc()) {

@@ -34,16 +34,23 @@ add_executable(AGENT-breakthrough main.cpp
         heuristics/DefensiveHeuristic.h
         heuristics/OffensiveHeuristic.cpp
         heuristics/OffensiveHeuristic.h
-        strategies/Strategy.cpp
         Strategy.h
         strategies/NormalStrategy.cpp
         strategies/NormalStrategy.h
         strategies/NormalStrategy.cpp
+        strategies/NormalStrategy.cpp
 )
+add_executable(AGENT-run run.cpp)
 target_include_directories(AGENT-breakthrough PRIVATE include/)
 
 
 target_link_options(AGENT-breakthrough PRIVATE
+        -static-libgcc
+        -static-libstdc++
+        -static
+)
+
+target_link_options(AGENT-run PRIVATE
         -static-libgcc
         -static-libstdc++
         -static

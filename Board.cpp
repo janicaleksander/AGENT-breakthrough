@@ -10,6 +10,7 @@
 #include "Game.h"
 #include "Utils.h"
 #include "heuristics/BalancedHeuristic.h"
+#include <sstream>
 
 Board::Board() : rows_(0), cols_(0), pawns_b(0UL), pawns_w(0UL), isWhiteTurn(true) {
 
@@ -67,7 +68,7 @@ bool  Board::isWhite(uint64_t pos) const {
 bool  Board::isBlank(uint64_t pos) const {
     return (this->getBoard() & (1ULL << pos)) == 0;
 }
-bool  Board::isWhiteTurnFunc()  {
+bool  Board::isWhiteTurnFunc() const {
     return this->isWhiteTurn;
 }
 
@@ -218,6 +219,7 @@ void Board::undoMove(Move &move) {
     }
 }
 
+
 bool Board::isBlackWin() {
     return (this->pawns_b & FINISH_LINE_BLACK) > 0;
 }
@@ -261,3 +263,11 @@ a  b  c  d  e  f  g  h
 
 
 */
+
+std::string Board::game_state_to_string() const {
+    std::ostringstream oss;
+    oss << this->getWhitePawns()<<'\n';
+    oss << this->getBlackPawns()<<'\n';
+    oss << (this->isWhiteTurnFunc()? "W" : "B") << '\n';
+    return oss.str();
+}

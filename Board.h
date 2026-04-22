@@ -37,10 +37,12 @@ public:
     [[nodiscard]] bool  isBlank(uint64_t pos) const;
     [[nodiscard]] bool isGameEnd() ;
     void setTurn(bool isWhite) { this->isWhiteTurn = isWhite; }
-    [[nodiscard]] bool isWhiteTurnFunc() ;
+    [[nodiscard]] bool isWhiteTurnFunc() const;
     [[nodiscard]] std::vector<Move> getLegalMoves() ;
     void move(Move& move);
     void undoMove(Move& move);
+
+    [[nodiscard]] std::string game_state_to_string() const;
 
 
     [[nodiscard]] bool isWhiteWin();
