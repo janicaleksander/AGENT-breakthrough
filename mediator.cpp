@@ -156,6 +156,8 @@ int main(int argc, char* argv[]) {
         // -> agent 2
         // <- agent 2
     }
+    drawBoardInConsole(board);
+
 }
 
 
