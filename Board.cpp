@@ -266,8 +266,13 @@ a  b  c  d  e  f  g  h
 
 std::string Board::game_state_to_string() const {
     std::ostringstream oss;
-    oss << this->getWhitePawns()<<'\n';
-    oss << this->getBlackPawns()<<'\n';
-    oss << (this->isWhiteTurnFunc()? "W" : "B") << '\n';
+    oss << this->getWhitePawns() << " " << this->getBlackPawns() << " " << (this->isWhiteTurnFunc()? "1" : "0")<<'\n';
     return oss.str();
+}
+
+
+void Board::overwriteBoard(uint64_t pawns_b, uint64_t pawns_w, bool isWhiteTurn) {
+    this->pawns_b = pawns_b;
+    this->pawns_w = pawns_w;
+    this->isWhiteTurn = isWhiteTurn;
 }

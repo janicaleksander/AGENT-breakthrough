@@ -19,39 +19,28 @@ set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} \
     -fomit-frame-pointer \
 ")
 
-add_executable(AGENT-breakthrough main.cpp
+# Wspólna logika jako biblioteka statyczna
+add_library(common STATIC
         Board.cpp
-        Board.h
         Parser.cpp
-        Parser.h
-        Utils.h
         Game.cpp
-        Game.h
-        Heuristic.h
         heuristics/BalancedHeuristic.cpp
-        heuristics/BalancedHeuristic.h
         heuristics/DefensiveHeuristic.cpp
-        heuristics/DefensiveHeuristic.h
         heuristics/OffensiveHeuristic.cpp
-        heuristics/OffensiveHeuristic.h
-        Strategy.h
-        strategies/NormalStrategy.cpp
-        strategies/NormalStrategy.h
-        strategies/NormalStrategy.cpp
         strategies/NormalStrategy.cpp
 )
-add_executable(AGENT-run run.cpp)
-target_include_directories(AGENT-breakthrough PRIVATE include/)
+target_include_directories(common PUBLIC include/)
 
+add_executable(AGENT-breakthrough main.cpp)
+target_link_libraries(AGENT-breakthrough PRIVATE common)
 
-target_link_options(AGENT-breakthrough PRIVATE
-        -static-libgcc
-        -static-libstdc++
-        -static
-)
+add_executable(AGENT-mediator mediator.cpp)
+target_link_libraries(AGENT-mediator PRIVATE common)
 
-target_link_options(AGENT-run PRIVATE
-        -static-libgcc
-        -static-libstdc++
-        -static
-)
+foreach(TARGET AGENT-breakthrough AGENT-mediator)
+    target_link_options(${TARGET} PRIVATE
+            -static-libgcc
+            -static-libstdc++
+            -static
+    )
+endforeach()

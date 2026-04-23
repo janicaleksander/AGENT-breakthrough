@@ -49,6 +49,8 @@ public:
     [[nodiscard]] bool isBlackWin();
     [[nodiscard]] int calculateMaxPoints();
 
+    void overwriteBoard(uint64_t pawns_b, uint64_t pawns_w, bool isWhiteTurn);
+
 
 
 
