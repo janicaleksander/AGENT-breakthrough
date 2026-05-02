@@ -66,12 +66,3 @@ private:
 
 
 #endif //BREAKTHROUGH_BOARD_H
-/*GLOBAL TODO*/
-/*
- *--pytanie czy mozna na stale przyjac 8x8 zeby budowac pod to heurystyki
-  -- cos z tym limitem 64 bitów, bo teraz mam wszystko dla 8x8, ale co jeśli będzie 7x7? wtedy potrzebuje tylko pierwszych 49 bitów od prawej strony (0...48)
-
-    - limit the 64-bit number from left if we don't have board 8x8 (e.g. 7x7 = 49 so we need only first 49 bits from right 0...48)
-    -o oznacza pole z którego wykonany został ostatni ruch.
-    - maybe generate this const masks dynamically because now i have everything for 8x8
-*/

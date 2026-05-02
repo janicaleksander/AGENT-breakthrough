@@ -9,8 +9,8 @@
 DefensiveHeuristic::DefensiveHeuristic() = default;
 
 int DefensiveHeuristic::evaluate(Board& board) const {
-    auto left_boundary = 0xFEFEFEFEFEFEFEFEULL;
-    auto right_boundary = 0x7F7F7F7F7F7F7F7FULL;
+    auto left_boundary = LEFT_BOUNDARY;
+    auto right_boundary = RIGHT_BOUNDARY;
 
     auto white_pawns = __builtin_popcountll(board.getWhitePawns());
     auto black_pawns = __builtin_popcountll(board.getBlackPawns());
@@ -34,38 +34,23 @@ int DefensiveHeuristic::evaluate(Board& board) const {
     black_pawns_behind += __builtin_popcountll(((board.getBlackPawns() & right_boundary) << (board.getCols() + 1)) & board.getBlackPawns());
 
 
-    /*
-    Phalanx (poziomy mur) — pionki stojące obok siebie (j i j+1 w tym samym rzędzie). Nie można ich obejść z boku. W bitboardzie:
-     */
+
 
     auto white_phalanx = __builtin_popcountll((board.getWhitePawns() & right_boundary) & (board.getWhitePawns() << 1));
     auto black_phalanx = __builtin_popcountll((board.getBlackPawns() & right_boundary) & (board.getBlackPawns() << 1));
 
 
-    /*
-    home row integrity
-    Stwórz maskę odpowiadającą Twojemu pierwszemu rzędowi (np. rząd 1 dla Białych).
-    Przyznawaj mały bonus punktowy za każdego pionka, który wciąż tam stoi w późniejszych fazach gry.
-    To zniechęci algorytm do bezsensownego "ogołacania" tyłów, dopóki nie zostanie do tego zmuszony.
-    */
-    auto  white_home = 0x00000000000000FFULL;
-    auto black_home = 0xFF00000000000000ULL;
+
+    auto white_home = WHITE_HOME;
+    auto black_home = BLACK_HOME;
 
     int white_at_home = __builtin_popcountll(board.getWhitePawns() & white_home);
     int black_at_home = __builtin_popcountll(board.getBlackPawns() & black_home);
 
 
-    /*
-        left right balance
-    ak to wycenić: Podziel planszę na dwie pionowe połówki (od kolumny A do D oraz od E do H).
-    Policz swoje pionki na lewej połówce i na prawej połówce. Im mniejsza różnica między tymi wartościami,
-    tym szczelniejsza jest Twoja ogólna obrona na szerokości całej planszy.
-    Jeśli różnica staje się duża (np. masz 8 pionków po lewej, a tylko 2 po prawej)
-    , powinieneś nałożyć mocną karę punktową za dziurę w obronie.
-    */
 
-    auto left_board_part = 0x0F0F0F0F0F0F0F0FULL;
-    auto right_board_part =0xF0F0F0F0F0F0F0F0ULL;
+    auto left_board_part = LEFT_BOARD_PART;
+    auto right_board_part = RIGHT_BOARD_PART;
 
 
     int white_left_side = __builtin_popcountll(board.getWhitePawns() & left_board_part); ;

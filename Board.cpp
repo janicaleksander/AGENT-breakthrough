@@ -81,10 +81,6 @@ Illegal moves:
     - go outside the board
 */
 
-/*
-
-
-*/
 std::vector<Move> Board::getLegalMoves() {
     std::vector<Move> legalMoves;
     legalMoves.reserve(48); // max possible moves in one position is 48 (16 forward + 16 left up + 16 right up)
@@ -238,14 +234,8 @@ int Board::calculateMaxPoints() {
 }
 
 
-//this is a score from white perspective
-//jedno sortowanie normalne ze bicia i pozycje
-//drguei sortowanie odleglosc od mety (im dalej tym gorzej) i bez sortowania bicia
-
 
 /*
- *
-
 56 57 58 59 60 61 62 63
 48 49 50 51 52 53 54 55
 40 41 42 43 44 45 46 47
@@ -256,11 +246,6 @@ int Board::calculateMaxPoints() {
 0  1  2  3  4  5  6  7
 
 a  b  c  d  e  f  g  h
-*/
-/**
-
-
-
 
 */
 

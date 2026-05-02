@@ -27,31 +27,24 @@ int OffensiveHeuristic::evaluate(Board &board) const {
     int rows = board.getRows();
     int cols = board.getCols();
 
-    /* 1. Biegacz (Runner) - Poprawiona skala */
     int highest_white_row = (first_bit_from_left(W)) / rows;
     int lowest_black_row = (rows - 1) - (first_bit_from_right(B) / rows);
 
-    /* 2. Kolumna Ofensywna (Taran) - */
     int white_attack_from_cover = __builtin_popcountll((W >> cols) & W);
     int black_attack_from_cover = __builtin_popcountll((B >> cols) & B);
 
-    /* 3. Groźby i Widełki (Threats & Forks) */
-    auto left_boundary = 0xFEFEFEFEFEFEFEFEULL;
-    auto right_boundary = 0x7F7F7F7F7F7F7F7FULL;
+    auto left_boundary = LEFT_BOUNDARY;
+    auto right_boundary = RIGHT_BOUNDARY;
 
-    // A. Zliczenie widełek (forks)
-    // Które białe pionki fizycznie atakują w danym kierunku zajęte pola
     uint64_t W_attacking_left = (W & left_boundary) & (B >> (cols-1));
     uint64_t W_attacking_right = (W & right_boundary) & (B >> (cols+1));
 
     uint64_t B_attacking_left = (B & left_boundary) & (W << (cols+1));
     uint64_t B_attacking_right = (B & right_boundary) & (W << (cols-1));
 
-    // Widełki to przecięcie zbioru pionków atakujących w lewo i w prawo
     int white_forks = __builtin_popcountll(W_attacking_left & W_attacking_right);
     int black_forks = __builtin_popcountll(B_attacking_left & B_attacking_right);
 
-    // B. Zliczenie ogólnych gróźb (Threats) - ile wrogich pionków jest na celowniku
     uint64_t white_attacks = ((W & left_boundary) << (cols-1)) | ((W & right_boundary) << (cols+1));
     uint64_t black_attacks = ((B & left_boundary) >> (cols+1)) | ((B & right_boundary) >> (cols-1));
 

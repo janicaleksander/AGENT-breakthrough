@@ -93,7 +93,6 @@ std::tuple<std::string, std::string> readMoveFromAgent(HANDLE hPipe) {
 
     return {a, b};
 }
-//TODO write to agent
 
 int main(int argc, char* argv[]) {
 

@@ -12,8 +12,8 @@ BalancedHeuristic::BalancedHeuristic() {
 }
 
 int BalancedHeuristic::evaluate(Board& board) const {
-    auto left_boundary = 0xFEFEFEFEFEFEFEFEULL;
-    auto right_boundary = 0x7F7F7F7F7F7F7F7FULL;
+    auto left_boundary = LEFT_BOUNDARY;
+    auto right_boundary = RIGHT_BOUNDARY;
     int res = 0;
 
     /* 1. Piece count */
