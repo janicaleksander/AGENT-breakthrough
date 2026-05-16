@@ -27,6 +27,7 @@ public:
     Board();
     ~Board();
     void createBoard(const std::vector<std::vector<std::string>>& lines);
+    void initStartingPosition();
     [[nodiscard]]  uint8_t getRows() const {return this->rows_;}
     [[nodiscard]]  uint8_t getCols() const {return this->cols_;}
     [[nodiscard]]  uint64_t getBoard() const;

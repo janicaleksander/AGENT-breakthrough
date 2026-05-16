@@ -217,12 +217,12 @@ void Board::undoMove(Move &move) {
 
 
 bool Board::isBlackWin() {
-    return (this->pawns_b & FINISH_LINE_BLACK) > 0;
+    return (this->pawns_b & FINISH_LINE_BLACK) > 0 || this->pawns_w == 0ULL;
 }
 
 
 bool Board::isWhiteWin() {
-    return (this->pawns_w & FINISH_LINE_WHITE) > 0 ;
+    return (this->pawns_w & FINISH_LINE_WHITE) > 0 || this->pawns_b == 0ULL;
 }
 
 bool Board::isGameEnd() {
@@ -260,4 +260,12 @@ void Board::overwriteBoard(uint64_t pawns_b, uint64_t pawns_w, bool isWhiteTurn)
     this->pawns_b = pawns_b;
     this->pawns_w = pawns_w;
     this->isWhiteTurn = isWhiteTurn;
+}
+
+void Board::initStartingPosition() {
+    this->rows_ = 8;
+    this->cols_ = 8;
+    this->pawns_w = 0x000000000000FFFFULL;
+    this->pawns_b = 0xFFFF000000000000ULL;
+    this->isWhiteTurn = true;
 }
